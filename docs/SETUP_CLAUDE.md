@@ -6,34 +6,19 @@ Connect the Google Meta Ads GA4 MCP server to Claude Desktop, Claude Code, or Ge
 
 ## Claude Desktop
 
-### Step 1: Open Configuration
+This is a remote OAuth server, so it is added as a custom connector in the app, not in `claude_desktop_config.json`. That file only configures local (stdio) servers that Claude Desktop launches as a process, so a `"url"` entry in it is ignored and no tools appear.
 
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+### Step 1: Add the Custom Connector
 
-If the file doesn't exist, create it.
+1. Open **Settings > Connectors > Add custom connector**
+2. Name it `Ryze` (or `Google Meta Ads GA4`) and paste the URL `https://connector.get-ryze.ai/mcp`
+3. Click **Add**
 
-### Step 2: Add the MCP Server
+### Step 2: Sign In
 
-Paste this into your config file:
+Sign in with the Google account that owns the ads (Google Ads, GA4, Search Console) or the Facebook account (Meta Ads), and pick the accounts to connect.
 
-```json
-{
-  "mcpServers": {
-    "google-meta-ads-ga4": {
-      "url": "https://connector.get-ryze.ai/mcp"
-    }
-  }
-}
-```
-
-> If you already have other MCP servers configured, add `"google-meta-ads-ga4"` as a new key inside the existing `"mcpServers"` object.
-
-### Step 3: Restart Claude Desktop
-
-Close and reopen Claude Desktop. You should see the MCP tools icon (hammer) in the chat input area.
-
-### Step 4: Verify Connection
+### Step 3: Verify Connection
 
 Type this in Claude:
 
@@ -65,17 +50,21 @@ You should see `google-meta-ads-ga4` in the list.
 
 ## Gemini CLI
 
-### Install as Extension
+### Add the MCP Server
 
 ```bash
-gemini extensions install google-meta-ads-ga4 --url https://connector.get-ryze.ai/mcp
+gemini mcp add --transport http google-meta-ads-ga4 https://connector.get-ryze.ai/mcp
 ```
+
+Add `-s user` if you want the server available in every project instead of only the current one.
 
 ### Verify
 
 ```bash
-gemini extensions list
+gemini mcp list
 ```
+
+On first use, run `/mcp auth google-meta-ads-ga4` inside Gemini CLI and approve the sign-in in your browser.
 
 ---
 

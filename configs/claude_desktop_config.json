@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "google-meta-ads-ga4": {
-      "url": "https://connector.get-ryze.ai/mcp"
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://connector.get-ryze.ai/mcp"]
     }
   }
 }
